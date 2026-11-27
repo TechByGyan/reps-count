@@ -1,5 +1,5 @@
 /**
- * Loads Gyan's real workout log (26 Oct – 21 Nov 2026) into the app for testing.
+ * Loads Gyan's real workout log (26 Oct – 26 Nov 2026) into the app for testing.
  *
  *   node scripts/seed-real-data.mjs
  *
@@ -255,6 +255,43 @@ const history = [
     W('Forearm Dumbbell Curl', [l(30, 18), l(30, 16), l(30, 1)]),
     B('Ab Roller', [18, 18, 18]),
     W('Leg Raise', [k(2, 12), k(2, 11), k(2, 10)]),
+  ] },  { date: '2026-11-23', parts: BACK, exercises: [
+    B('Pull-ups', [16, 10, 8]),
+    W('Deadlift', [k(100, 2), k(80, 5), k(80, 3)]),
+    W('Lat Pulldown', [k(40, 15), k(45, 10), k(45, 7)]),
+    W('Seated Cable Row', [k(40, 7), k(35, 9), k(35, 7)]),
+    W('Face Pull', [k(50, 12), k(50, 13), k(50, 10)]),
+    W('Incline Dumbbell Curl', [l(17.5, 12), l(17.5, 9), l(17.5, 7)]),
+    // Sets 2 and 3 had no reps written down.
+    W('Hammer Curl', [l(25, 13)]),
+  ] },
+  { date: '2026-11-24', parts: CHEST, exercises: [
+    B('Push-ups', [40]),
+    W('Incline Dumbbell Press', [l(55, 9), l(45, 12), l(45, 12)]),
+    W('High-to-Low Cable Fly', [k(25, 12), k(25, 9), k(25, 10)]),
+    W('Pec Deck Fly', times(3, l(40, 12))),
+    B('Dips', [10]),
+    W('Cable Overhead Extension', [l(70, 12), l(70, 12), l(70, 7)]),
+    W('Rod Pushdown', [l(110, 9), l(110, 7), l(99, 5)]),
+  ] },
+  { date: '2026-11-25', parts: LEGS, exercises: [
+    W('Squat', [k(75, 12), k(75, 8), k(75, 3)]),
+    W('Romanian Deadlift', [l(55, 13), l(55, 12), l(55, 9)]),
+    W('Leg Press', [l(315, 6), l(315, 4)]), // 3.5 plates each side
+    W('Leg Curl', [l(55, 13), l(55, 9), l(55, 8)]),
+    W('Leg Extension', [k(45, 12), k(45, 9), k(45, 8)]),
+    W('Calf Raise on Leg Press', [l(180, 12), l(180, 13), l(180, 15)]),
+  ] },
+  { date: '2026-11-26', parts: SHOULDERS, exercises: [
+    B('Dips', [15]),
+    W('Overhead Press', [l(45, 10), l(45, 9), l(45, 8)]),
+    W('Lateral Raise', [l(25, 12), l(25, 9), l(25, 8), l(17.5, 15)]),
+    W('Rear Delt Fly', [l(60, 13), l(60, 10), l(60, 9)]),
+    W('Arnold Press', [l(30, 10), l(30, 8)]),
+    W('Leg Raise', [k(2, 15), k(2, 12), k(2, 10)]),
+    W('Cable Crunch', [k(55, 15), k(55, 12), k(55, 13)]),
+    B('Russian Twist', [13, 7, 7]),
+    T('Side Plank', [70, 70, 60]), // each side
   ] },
 ];
 

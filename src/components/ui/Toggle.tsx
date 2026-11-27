@@ -17,12 +17,16 @@ export function Toggle({ value, onChange, label }: { value: boolean; onChange: (
     t.set(withSpring(value ? 1 : 0, { damping: 18, stiffness: 260 }));
   }, [value, t]);
 
+  // Copy the colours out first: a worklet that reads `colors.x` captures (and on phones FREEZES)
+  // the shared `colors` object, after which the theme can never change again.
+  const trackColors = [colors.toggleOff, colors.toggleOn];
+  const knobColors = [colors.toggleKnob, colors.toggleKnobOn];
   const track = useAnimatedStyle(() => ({
-    backgroundColor: interpolateColor(t.value, [0, 1], [colors.toggleOff, colors.toggleOn]),
+    backgroundColor: interpolateColor(t.value, [0, 1], trackColors),
   }));
   const knob = useAnimatedStyle(() => ({
     transform: [{ translateX: t.value * (W - KNOB - 6) }],
-    backgroundColor: interpolateColor(t.value, [0, 1], [colors.toggleKnob, colors.toggleKnobOn]),
+    backgroundColor: interpolateColor(t.value, [0, 1], knobColors),
   }));
 
   return (

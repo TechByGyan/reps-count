@@ -366,10 +366,29 @@ export const themePreview = (name: ThemeName) => {
 // The live values (filled by applyTheme)
 // ---------------------------------------------------------------------------
 
-export const colors: Palette = { ...ORIGINAL };
-export const gradients: Gradients = { ...GRADIENTS.original };
-export const fonts: Fonts = { ...BRAND_FONTS };
-export const theme: ThemeMeta = { ...META.original };
+/**
+ * Keeps a live token object switchable forever. In development, Reanimated "freezes" any object
+ * that reaches the UI thread (it swaps each key for a read-only getter), and on phones something
+ * hands `colors` over, after which applyTheme could no longer change it: the first theme stuck.
+ * The freeze skips non-configurable keys, so make every key non-configurable but still writable.
+ * (Every theme has the same keys, so nothing is ever added or removed.)
+ */
+function keepSwitchable<T extends object>(obj: T): T {
+  for (const key of Object.keys(obj)) {
+    Object.defineProperty(obj, key, {
+      value: (obj as Record<string, unknown>)[key],
+      writable: true,
+      enumerable: true,
+      configurable: false,
+    });
+  }
+  return obj;
+}
+
+export const colors: Palette = keepSwitchable({ ...ORIGINAL });
+export const gradients: Gradients = keepSwitchable({ ...GRADIENTS.original });
+export const fonts: Fonts = keepSwitchable({ ...BRAND_FONTS });
+export const theme: ThemeMeta = keepSwitchable({ ...META.original });
 
 export const space = {
   xxs: 2,
@@ -409,7 +428,7 @@ function buildType(f: Fonts, system: boolean): Record<TypeName, TextStyle> {
   };
 }
 
-export const type: Record<TypeName, TextStyle> = buildType(BRAND_FONTS, false);
+export const type: Record<TypeName, TextStyle> = keepSwitchable(buildType(BRAND_FONTS, false));
 export type TypeVariant = TypeName;
 
 let version = 0;
