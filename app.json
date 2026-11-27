@@ -11,13 +11,19 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.digigrow.repcount",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#06070B",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "web": {
       "output": "single",
@@ -48,6 +54,17 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#06070B"
+    "backgroundColor": "#06070B",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "192e4d4c-8875-4263-971d-af73b59d5d0a"
+      }
+    },
+    "owner": "digigrow"
   }
 }
