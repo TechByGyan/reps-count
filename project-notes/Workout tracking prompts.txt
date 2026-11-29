@@ -1,0 +1,914 @@
+❯ Create a demo application with the help of React and Expo. The app should be a workout tracking app where users can track their workout, and give me Qrand guide so I can open it on my phone.
+
+❯explain each step simply and ask me before making big decisions.
+
+Design the app using this framework: core function → core loop →
+accessory features → surface area check → retention hook.
+
+## 1. Core function (the ONE thing)
+The app lets a user build their own weekly workout plan and log every
+workout against it. Everything else must support this.
+
+### Login
+- When the app opens, show a login pop-up.
+- The user can log in or create a new account.
+- Every user gets a unique user ID, and each user sees only their own data.
+
+### Weekly plan setup (first time after login)
+- Show the 7 days: Monday to Sunday.
+- For each day, ask: "What do you train on this day?"
+- The user picks or types body parts, e.g. Monday = Back + Biceps,
+  Tuesday = Chest + Triceps. A day can also be marked as a Rest day.
+
+### Exercises for each day
+- After body parts are set, ask which exercises the user does that day.
+  Example for Monday (Back + Biceps): Deadlift, Pull-ups, Lat Pulldown,
+  Seated Row, Incline Barbell Curl, Hammer Curl.
+- For each exercise, the user enters:
+  - number of sets
+  - reps per set
+  - weight, with a choice of kg or lbs (support both, with conversion)
+- Support multiple exercise types, because not all exercises are logged
+  the same way:
+  - Weight + reps (deadlift, lat pulldown)
+  - Bodyweight reps only (pull-ups, push-ups)
+  - Time-based (plank, dead hang)
+  - Cardio: time and/or distance (treadmill, cycling)
+
+### Fully customisable
+- The user can add, edit, delete, or reorder anything at any time:
+  body parts, exercises, sets, reps, weight, and units.
+- Nothing is fixed, because every athlete has a different plan.
+
+## 2. Core loop (action → reward, under 30 seconds)
+Open app → see today's workout → log a set (reps + weight) → get rewarded.
+Every logged set should feel good:
+- Visual: a satisfying gorilla animation, and a progress ring for the
+  day that fills up as sets are completed.
+- Haptic: a short vibration on each logged set.
+- Sound: a soft chime on each set (with a mute option in settings).
+Bigger rewards for bigger moments:
+- Finishing the whole day's workout: full-screen celebration.
+- New personal record (heaviest weight or most reps on an exercise):
+  special "New PR" animation, stronger haptic, different sound.
+
+## 3. Accessory features (only what supports the loop)
+- Daily note: after each day's workout, show a small notes box where
+  the user can write what improved, or what they need to improve.
+  Save each note with its date.
+- Workout history: the user can look back at every past workout and
+  the daily notes they wrote.
+- Progress charts: a consistency chart (workouts completed per week)
+  and a per-exercise chart showing weight going up over time.
+If a feature does not serve the core loop, cut it.
+
+## 4. Surface area check (max 5-7 screens)
+Keep the app to these 6 screens. Use pop-ups and bottom sheets instead
+of adding new screens:
+1. Login / Sign up
+2. Plan setup (weekdays → body parts → exercises), reused for editing
+3. Today (home screen: today's workout, set logging, daily note)
+4. Progress (history + charts)
+5. Challenges
+6. Settings (units, sound, notifications, account)
+If you ever need more than 7 screens, tell me and suggest what to trim.
+
+## 5. Retention hook (create an unfinished state)
+- 3-day starter challenge: right after onboarding, start "Complete your
+  first 3 planned workouts". Always show a progress bar (1 of 3, 2 of 3)
+  so it feels unfinished. Give a big reward at the end: badge,
+  celebration animation, sound and haptic.
+- Ongoing challenges after that: 7-day, 30-day, "hit every planned
+  workout this week", "beat one PR this week".
+- Streaks: count planned workout days completed in a row. Rest days
+  must NOT break the streak.
+- Push notifications, 1-2 per day at times the user chooses:
+  - Morning: "Today is Back + Biceps. Ready?"
+  - Evening, if not logged: "Don't forget your Back + Biceps session.
+    You're 2 of 3 on your challenge."
+  - After a missed day: a friendly nudge to get back on track.
+  Use the user's real plan and challenge progress in the message text.
+  No notifications on rest days.
+
+## Data
+- Save everything in a database, linked to the user's ID, so data is
+  still there after closing the app or logging in again.
+
+## How to work
+- First, suggest a tech stack and a database, and explain why in simple words.
+- Then show me a step-by-step plan and wait for my approval before coding.
+- Build one section at a time check it with different agent on locally chrome I have claude chrome extentiom
+
+##for design use glass UI premium design like proffetion app.
+
+❯Our app is working fine so far. However, I would like to make a modification to the workout logging section.
+
+When I add a body-part workout, for example, Back and Biceps on Monday, the app displays a suggestion panel where I can select exercises. Once I select an exercise, such as Deadlift, the workout name is automatically populated, along with the weight and reps fields, which is working perfectly.
+
+However, the current Sets section displays three sets with the same rep count. In reality, users may perform different reps and use different weights for each set. For example, they might perform:
+- Set 1: 40 kg × 12 reps
+- Set 2: 50 kg × 10 reps
+- Set 3: 60 kg × 8 reps
+Required modification:
+- Allow users to choose how many sets they want to perform — 3, 4, 5, or any other number as required.
+- Each set should have its own individual Weight and Reps fields.
+- Users should be able to enter different weights and reps for every set independently.
+- The sets should be displayed in a clear, organized format, such as Set 1, Set 2, Set 3, etc.
+- The user should be able to add or remove sets as needed.
+The current workout suggestion panel and exercise selection functionality should remain unchanged. Only the sets section needs to be modified to support individual weight and rep tracking for each set.
+
+I hope this clarifies the requirement. Please let me know if you have any questions before proceeding with the modification.
+
+❯26th Oct 2026 Back + Biceps
+
+Pull ups -  
+1-13
+2-10
+3-6
+
+Dead lift -  
+1-100kg×1
+2-80kg×8
+3-80kg×8
+                    
+​lat pull Down -  
+1-40kg×15
+2-40kgx12
+3-40kgx8
+
+​Seated cable Row - 
+1-40kgx12
+2-40kgx12
+3-40kgx9
+
+​Face pull-  
+1-45kg×15
+2-45kgx12
+3-45kgx12
+       
+​Incline Dumbble curl -
+ 1-17.5lbs x12
+ 2-17.5lbs x10
+3-17.5lbs x10
+
+​Hammer curl - 
+1-25lbsx12
+2-25lbsx12
+3-25lbsx12
+
+​27th Oct 2026 Chest + Triceps
+
+1 set pushups 30 reps
+
+Incline dumble press - 
+1-55lbs-10reps
+2-50lbs-9reps 
+3-50lbs-8reps
+
+High-to-low cable fly - 
+1-25kg-12reps
+2-25kg-12reps
+3-25kg-8reps
+
+Pec-Deck-Fly 
+50lbs x 9
+40lbs x 12
+40lbs x 7
+
+Dips
+12 reps
+
+Cable Overhead extention
+50lbsx15
+60lbsx12
+60lbsx12
+
+A rod pushdown
+90lbsx11
+80lbsx10
+80lbsx10
+
+28th Oct 2026 - legs 
+
+Squats
+90kg-2 spot
+80kg-4 - 1 spot
+80kg-4 spot
+
+RDL 
+50lbs-12
+50lbs-8
+50lbs-8
+
+Leg press
+3 plates
+1. 8 reps
+2. 8 reps
+
+Leg curl
+40lbs x 8 
+40lbs  x 6
+40lbs x 7
+
+Leg Extention 
+40kg x 10
+40kg x10
+40kg x 10
+
+Calf raises on leg press
+2 plates
+1. 12
+2.  12
+3.  12
+
+29th Oct 2026 - Shoulder + Abs
+
+Dips - 15 reps
+
+OHP 
+50lbs x 12
+50lbs x 8
+50lbs x 8
+
+Latteral raise
+17.5lbs x 13
+17.5lbs x 12
+17.5lbs x 12
+17.5lbs x 12
+
+Rear delt fly on pec deck
+40lbs x 15
+40lbs x 12
+40lbs x 12
+
+Arnold press
+25lbs x 12
+25lbs x 8
+
+Leg raises with 1kg each leg
+14
+12
+8
+
+Cable crunch
+45kg x 15
+45kg x 12
+45kgx  12
+
+Rusian Twist
+12
+8
+8
+
+Side plank
+30sec 
+45sec 
+45sec 
+
+29th Oct 2026 - chest + back + Shoulder 
+
+Weighted pull ups
+35 lbs x 6
+35 lbs x 6 with spot
+36lbs x 6 with spot
+
+Flat bench smith
+50lbs x 14
+50 lbs x  12
+50 pbs x 10
+
+One arm dumbell row
+45lbs x 15
+45lbs x 15
+45 lbs x 10
+
+Weighted dips
+25lbs x 8
+25lbs x 7
+25lbs x 6
+
+Single arm lateral raise
+20lbs x 12
+20lbs x 12
+20lbs x 12
+
+31st Oct Arms + Avs 
+
+Chin ups - 7
+
+Ez bar curls 
+30 lbs x 12
+30 lbs x 12
+30 lbs x 8
+
+Ez bar skull crusher
+20lbx x 12
+20lbs x 12
+20lbs x 12
+
+Preacher curl 
+10 kg x 12
+10 kg x 12
+10 kg x 9
+
+Single are push down
+10 kg x 16
+15 kg x 12
+15 kg x 8
+
+Forearms dumbell
+25lbs x 20
+25lbs x 16
+25 lbs x 18
+
+Abs roller 
+18
+15
+15
+
+Leg raises with 1kg 
+15
+12
+10
+
+2nd Nov 2026 Back + Biceps
+
+Pull ups -  
+1-13
+2-10
+3-8
+
+Bent Over Row -  
+1-70lbs×10
+2-70lbs×9
+3-70lbs×9
+                    
+​lat pull Down -  
+1-45kg×12
+2-45kgx8
+3-40kgx8
+
+​Seated cable Row - 
+1-35kgx 9
+2-35kgx 7
+3-35kgx 9
+
+​Face pull-  
+1-40kg×12
+2-40kgx12
+3-40kgx12
+       
+​Incline Dumbble curl -
+ 1-17.5lbs x13
+ 2-17.5lbs x13
+3-17.5lbs x12
+
+​Hammer curl - 
+1-30lbs x 9
+2-30lbs x 6
+3-30lbs x 9
+
+Hyper extention
+35lbs x 12
+35lbs x 12
+35lbs x 12
+
+3rd Nov 2026 Chest + Triceps
+
+1 set pushups 35 reps
+
+Incline dumble press - 
+1-55lbs- spot
+2-55lbs-9reps 
+3-55lbs-7reps
+
+High-to-low cable fly - 
+1-20kg-15reps
+2-20kg-12reps
+3-20kg-12reps
+
+Pec-Deck-Fly 
+40lbs x 12
+40lbs x 12
+40lbs x 12
+
+Dips
+10 reps
+
+Cable Overhead extention
+60lbsx15
+60lbsx12
+60lbsx12
+
+A rod pushdown
+90lbs x 12
+90lbs x 9
+90lbs x 9
+
+Focus on High to low cable fly.
+
+4th Nov 2026 - legs 
+
+Squats
+90kg-2  spot
+80kg-5 - 4  spot
+80kg-1 
+60kg - 12 
+60 kg - 12 
+
+RDL 
+55lbs-10
+55lbs-8
+55lbs-8
+
+Leg press
+3 plates each side
+1. 10 reps
+2. 10 reps
+
+Leg curl
+40lbs x 12
+40lbs x 9
+40lbs x 6
+
+Leg Extention 
+45kg x 10
+45kg x 10
+45kg x 9
+
+Calf raises on leg press
+2 plates
+1. 15
+2.  13
+3.  13
+
+Ficus on Squats more
+
+5th Nov 2026 - Shoulder + Abs
+
+Dips - 20 reps
+
+OHP 
+50lbs x 6
+45lbs x 7
+45lbs x 12
+
+Latteral raise
+25lbs x 8
+25lbs x 7
+25lbs x 8
+25lbs x 10  spot
+
+Rear delt fly on pec deck
+45lbs x 12
+45lbs x 12
+45lbs x 12
+
+Arnold press
+25lbs x 13
+25lbs x 13
+
+Leg raises with 2kg each leg
+14
+11
+10
+
+Cable crunch
+50kg x 15
+50kg x 13
+50kg x  12
+
+Rusian Twist
+13
+7
+7
+
+Side plank
+50sec 
+50sec 
+50sec 
+
+6th Nov 2026 - chest + back + Shoulder 
+
+Weighted pull ups
+35 lbs x 6
+35 lbs x 6 
+36lbs x 3
+
+Flat bench smith
+55lbs x 9
+55 lbs x  5
+50 lbs x 12
+
+One arm dumbell row
+50lbs x 13
+50lbs x 12
+50 lbs x 12
+
+Weighted dips
+25lbs x 8
+25lbs x 8
+25lbs x 7
+
+Single arm lateral raise
+20lbs x 15
+20lbs x 14
+20lbs x 13
+
+7th Nov Arms + Abs 
+
+Chin ups - 10
+
+Ez bar curls 
+30 lbs x 13
+30 lbs x 8
+30 lbs x 9
+
+Ez bar skull crusher
+30lbx x 10
+20lbs x 12
+20lbs x 12
+
+Preacher curl 
+10 kg x 12
+10 kg x 12
+10 kg x 10
+
+Single are push down
+15 kg x 13
+15 kg x 12
+15 kg x 12
+
+Forearms dumbell
+30lbs x 16
+30lbs x 12
+30 lbs x 12
+
+Abs roller 
+18
+20
+15
+
+Leg raises with 2kg 
+13
+12
+10
+
+2nd Nov 2026 Back + Biceps
+
+Pull ups -  
+1-15
+2-12
+3-8
+
+Dead lift -  
+1-100kg×2
+2-80kg×10
+3-80kg×12
+                    
+​lat pull Down -  
+1-40kg×13
+2-40kgx12
+3-40kgx9
+
+​Seated cable Row - 
+1-35kgx 12
+2-35kgx 10
+3-35kgx 12
+
+​Face pull-  
+1-45kg×13
+2-45kgx12
+3-45kgx13
+       
+​Incline Dumbble curl -
+ 1-25lbs x6
+ 2-17.5lbs x13
+3-17.5lbs x15
+
+​Hammer curl - 
+1-30lbs x 7
+2-30lbs x 6
+3-30lbs x 9
+
+Focus on  getting good reps in deadlift top set
+
+12th Nov 2026 Chest + Triceps
+
+1 set pushups 40 reps
+
+Incline dumble press - 
+1-55lbs-12reps  spot
+2-55lbs-10reps 
+3-55lbs-9reps
+
+High-to-low cable fly - 
+1-20kg-14reps
+2-20kg-13reps
+3-20kg-12reps
+
+Pec-Deck-Fly 
+50lbs x 8
+40lbs x 9
+40lbs x 11
+
+Dips
+10 reps
+
+Cable Overhead extention
+77lbs x 9
+66lbs x 9
+66lbsx12
+
+A rod pushdown
+99lbs x 13
+99lbs x 12
+99lbs x 12
+
+Focus on High to low cable fly.
+
+13th Nov 2026 - legs 
+
+Squats
+80kg-5
+80kg-3
+60kg - 12 
+70kg -4 rep
+
+RDL 
+55lbs-8
+55lbs-12
+55lbs-7
+
+Leg press
+3 plates each side
+1. 10 reps
+2. 10 reps
+
+Leg curl
+40lbs x 15
+40lbs x 12
+40lbs x 9
+
+Leg Extention 
+45kg x 10
+45kg x 10
+45kg x 10
+
+Calf raises on leg press
+2 plates
+1. 15
+2.  15
+3.  15
+
+Very bad on squats
+
+14th Nov 2026 - Shoulder + Abs
+
+Dips - 10 reps
+
+OHP 
+50lbs x 5
+45lbs x 10
+45lbs x 10
+
+Latteral raise
+25lbs x 10
+25lbs x 10
+25lbs x 8
+25lbs x 8 
+
+Rear delt fly on pec deck
+60lbs x 12
+60lbs x 10
+60lbs x 8
+
+Arnold press
+30lbs x 12
+30lbs x 10
+
+Leg raises with 2kg each leg
+16
+12
+10
+
+Cable crunch
+50kg x 18
+55kg x 10
+55kgx  10
+
+Rusian Twist
+13
+7
+7
+
+Side plank
+50sec 
+50sec 
+50sec 
+
+16th Nov 2026 Back + Biceps
+
+Pull ups -  
+1-15
+2-10
+3-7
+
+Bent Over Row -  
+1-70lbs×12
+2-70lbs×8
+3-70lbs×8
+                    
+​lat pull Down -  
+1-40kg×13
+2-40kgx10
+3-40kgx10
+
+​Seated cable Row - 
+1-35kgx 12
+2-35kgx 12
+3-35kgx 12
+
+​Face pull-  
+1-45kg×13
+2-45kgx13
+3-45kgx13
+       
+​Incline Dumbble curl -
+ 1-17.5lbs x 13
+ 2-17.5lbs x 13
+3-17.5lbs x 13
+
+​Hammer curl - 
+1-30lbs x 9
+2-30lbs x 6
+3-30lbs x 
+
+Hyper extention
+45lbs x 12
+45lbs x 12
+45lbs x 12
+
+18th Nov 2026 Chest + Triceps
+
+1 set pushups 50 reps
+
+Incline dumble press - 
+1-55lbs-10reps with spot
+2-55lbs-8reps with spot
+3-55lbs-6reps with spot 
+
+High-to-low cable fly - 
+1-20kg-15reps
+2-20kg-16reps
+3-20kg-16reps
+
+Pec-Deck-Fly 
+40lbs x 9
+40lbs x 12
+40lbs x 10
+
+Dips
+7 reps
+
+Cable Overhead extention
+66lbs x 10
+66lbs x 12
+66lbs x 7
+
+A rod pushdown
+99lbs x 12
+99lbs x 13
+99lbs x 12
+
+19th Nov 2026 - legs 
+
+Squats
+70kg-12
+70kg-12
+70kg - 12 rep spot
+
+RDL 
+55lbs-12
+55lbs-12
+55lbs-12
+
+Leg press
+3 plates each side
+1. 8 reps
+2. 10 reps
+
+Leg curl
+40lbs x 15
+40lbs x 12
+40lbs x 12
+
+Leg Extention 
+45kg x 11
+45kg x 10
+45kg x 8
+
+Calf raises on leg press
+2 plates
+1. 12
+2.  13
+3.  15
+4.  
+
+14th Nov 2026 - Shoulder + Abs
+
+Dips - 10 reps
+
+OHP 
+50 lbs x 12 spot
+50 lbs x 10 spot
+50 lbs x 8 spot
+
+Latteral raise
+25lbs x 10
+25lbs x 11
+25lbs x 6
+17.5lbs x 15 
+
+Rear delt fly on pec deck
+60lbs x 12
+60lbs x 10
+60lbs x 8
+
+Arnold press
+30lbs x 10
+30lbs x 8
+
+Leg raises with 2kg each leg
+16
+12
+10
+
+Cable crunch
+55kg x 12
+55kg x 9
+55kgx  8
+
+Rusian Twist
+13
+7
+7
+
+Side plank
+
+
+21st Nov Arms + Abs 
+
+Chin ups - 11
+
+Ez bar curls 
+30 lbs x 13
+30 lbs x 9
+30 lbs x 8
+
+Ez bar skull crusher
+30lbs x 12
+30lbs x 13
+30lbs x 12
+
+Preacher curl 
+10 kg x 13
+10 kg x 10
+10 kg x 8
+
+Single are push down
+15 kg x 14
+15 kg x 12
+15 kg x 8
+
+Forearms dumbell
+30lbs x 18
+30lbs x 16
+30 lbs x 1
+
+Abs roller 
+18
+18
+18
+
+Leg raises with 2kg 
+12
+11
+10
+
+# Make capslock of login unsername
+# Create a user : GYAN SINGH Password: [removed] and save this in .env file, if already crested delete that old, and create new one.
+# when user start next day workout, template should save already only they have to enter data, also on current day previous day note should show before starting the workout.
+# also at login screen said loud in bold that, please remember your Username and password, it's will not be forgettable.
+# this is my real data please add this in our app for testing this data will help us.
+# if any workout from this list is not there in our app, first add them
+# Ask if you confuse at any point, convert every weight into lbs.
+# also if you deeply analyse my back day, at alternate day i do deadlift, and alternate days i do barbell row, i dont do both together.
+# change app name to - Reps Count
+
+❯Show the dropdown list for exercise progress, and make the dropdown list separated by body part. When I click on legs, I can see overall leg progress, and also inside that I can see per-workout progress. Make like this. 
+❯How to add current day workout? Please do one example for me. I will edit them after. 
+❯Test the app, and every features which are created till now, find errors, glitch and resolve ir, let me know if there is any suggestion, ask anything if required
+❯At note section, make it optional and keep it blank, with placeholder: add your note, and once the current workout fully done, switch to the next day workout on home screen, also make the history editable so if I enter wrong, I can change that.
+❯Now, just add three themes, one is already done,apps original, second one in dark glass UI like IOS dark mode, And third and last - IOS light mode
+❯Add feature : reminder notification. After that completely test our app in every possible way, take your time, and remove the bugs, glitches, warnings all the things, make this app production ready.
